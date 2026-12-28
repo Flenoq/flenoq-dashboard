@@ -502,6 +502,10 @@ html:has(.email-editor), body:has(.email-editor) { height: 100%; overflow: hidde
 .email-node-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
 .email-drop-hint { margin: 8px 10px 4px; text-align: center; border: 1px dashed #9bb8b4; border-radius: 6px; padding: 8px; }
 .email-inspector-form { display: grid; gap: 8px; }
+.email-color-field { display: grid; gap: 3px; font-size: 11px; font-weight: 650; color: #2b4458; }
+.email-color-controls { display: flex; align-items: center; gap: 8px; }
+.email-color-controls input[type="color"] { flex: none; width: 36px; height: 32px; padding: 3px; border: 1px solid var(--border); border-radius: 6px; background: white; cursor: pointer; }
+.email-color-controls input:not([type="color"]) { min-width: 0; }
 .email-inspector-kind { margin: 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #5b7182; }
 .email-inspector-actions { display: flex; gap: 4px; }
 .email-editor-html, .email-editor-code { min-height: 0; flex: 1; }
