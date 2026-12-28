@@ -265,7 +265,20 @@ function Inspector({ node, locked, onChange, onMove, onDuplicate, onDelete }: {
     <p className="email-inspector-kind">{labelFor(node.type)}</p>
     {(node.type === "mj-text" || node.type === "mj-button" || node.type === "mj-preview") &&
       <label>{t("editorContent")}<Textarea rows={3} value={node.text} onChange={e => onChange({ text: e.target.value })} /></label>}
-    {fields.map(field => <label key={field.key}>{field.label}<Input className="h-8" value={node.attrs[field.key] || ""} onChange={e => onChange({ attrs: { [field.key]: e.target.value } })} /></label>)}
+    {fields.map(field => {
+      const value = node.attrs[field.key] || "";
+      const color = field.key === "color" || field.key === "background-color";
+      if (color) return <div key={field.key} className="email-color-field">
+        <span>{field.label}</span>
+        <div className="email-color-controls">
+          <input type="color" aria-label={field.label} value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#ffffff"}
+            onChange={e => onChange({ attrs: { [field.key]: e.target.value } })} />
+          <Input className="h-8" aria-label={field.label + " (HEX)"} value={value}
+            onChange={e => onChange({ attrs: { [field.key]: e.target.value } })} />
+        </div>
+      </div>;
+      return <label key={field.key}>{field.label}<Input className="h-8" value={value} onChange={e => onChange({ attrs: { [field.key]: e.target.value } })} /></label>;
+    })}
     {!locked && <div className="email-inspector-actions">
       <button type="button" aria-label={t("editorMoveUp")} onClick={() => onMove(-1)}><ArrowUp size={14} /></button>
       <button type="button" aria-label={t("editorMoveDown")} onClick={() => onMove(1)}><ArrowDown size={14} /></button>
